@@ -1,42 +1,44 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Venice AI Desktop for Linux</title>
-    <script src="https://tailwindcss.com"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unofficial Linux client for Venice AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d1017;color:#e6e8ee;font:17px/1.6 system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:64px 16px}
+.tag{display:inline-block;border:1px solid #e8a24a;color:#e8a24a;border-radius:99px;padding:2px 12px;font-size:13px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.15;margin:16px 0}
+p{color:#aab0bd}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 40px}
+a.btn{padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:600;border:1px solid #2c3240;color:#e6e8ee}
+a.main{background:#e6e8ee;color:#0d1017}
+section{background:#14171f;border:1px solid #262b36;border-radius:12px;padding:8px 20px;margin-bottom:16px}
+pre{background:#07090d;padding:14px;border-radius:8px;overflow-x:auto;font-size:14px}
+footer{font-size:13px;color:#737a88;margin-top:32px}
+</style>
 </head>
-<body class="bg-slate-950 text-white font-sans antialiased">
-    <div class="max-w-4xl mx-auto px-6 py-20 text-center">
-        <!-- Logo -->
-        <img src="icon.png" alt="Venice AI Logo" class="w-24 h-24 mx-auto mb-8 rounded-2xl shadow-lg">
-        
-        <!-- Başlık -->
-        <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
-            Venice AI Desktop for Linux
-        </h1>
-        <p class="text-lg text-slate-400 mb-10 max-w-2xl mx-auto">
-            Lightweight, fast, and native-feeling unofficial Linux desktop client (.deb) for Venice AI.
-        </p>
-
-        <!-- İndirme Butonları -->
-        <div class="flex flex-col sm:flex-row justify-center gap-4 mb-16">
-            <a href="https://github.com" 
-               class="bg-orange-600 hover:bg-orange-500 text-white font-semibold px-8 py-4 rounded-xl transition shadow-lg">
-                Download .deb (v1.0.0)
-            </a>
-            <a href="https://github.com" 
-               class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold px-8 py-4 rounded-xl transition">
-                View on GitHub
-            </a>
-        </div>
-
-        <!-- Kurulum Kodu -->
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 text-left max-w-2xl mx-auto">
-            <h2 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-3">Quick Terminal Install</h2>
-            <pre class="bg-slate-950 p-4 rounded-lg text-sm text-emerald-400 overflow-x-auto"><code>wget https://github.com
-sudo dpkg -i venice-ai.deb</code></pre>
-        </div>
-    </div>
+<body>
+<main>
+  <span class="tag">Unofficial community project</span>
+  <h1>Linux desktop client for Venice AI</h1>
+  <p>A lightweight GTK chat app for Linux Mint and Debian-based systems. Requires your own Venice API key and API credits.</p>
+  <div class="btns">
+    <a class="btn main" href="https://github.com/rb17877/veniceaiportlinux/releases/latest/download/venice-sohbet_1.1.0_all.deb">Download .deb (v1.1.0)</a>
+    <a class="btn" href="https://github.com/rb17877/veniceaiportlinux">View on GitHub</a>
+  </div>
+  <section>
+    <h2>Quick terminal install</h2>
+<pre>wget https://github.com/rb17877/veniceaiportlinux/releases/latest/download/venice-sohbet_1.1.0_all.deb
+sudo apt install ./venice-sohbet_1.1.0_all.deb</pre>
+  </section>
+  <section>
+    <h2>Features</h2>
+    <ul><li>Dark interface with saved, searchable chats</li><li>Model selection</li><li>Streaming replies with a stop button</li></ul>
+    <p>The app's interface is in Turkish. API key and chats are stored unencrypted on your computer.</p>
+  </section>
+  <footer>This project is not affiliated with or endorsed by Venice AI.</footer>
+</main>
 </body>
 </html>
