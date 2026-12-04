@@ -1,0 +1,45 @@
+name: Build Venice AI Linux (.deb)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-deb:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Depoyu İndir
+        uses: actions/checkout@v4
+
+      - name: Linux Bağımlılıklarını Kur
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
+
+      - name: Node.js Kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Rust Kur
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Pake ile .deb Paketini Derle
+        run: |
+          npm install -g pake-cli
+          pake https://venice.ai --name VeniceAI --icon ./icon.png --targets deb --width 1200 --height 800
+
+      - name: GitHub Releases Üzerinde Yayınla
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: Venice AI for Linux v1.0.0
+          files: |
+            *.deb
+          draft: false
+          prerelease: false
